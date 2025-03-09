@@ -8,35 +8,47 @@ public class Player {
     private int codesAttempted;
     private int codesDeciphered;
 
+    public Player(String username){
+        this.username = username;
+        this.numberOfBulls = 0;
+        this.numberOfCows = 0;
+        this.codesAttempted = 0;
+        this.codesDeciphered = 0;
+    }
+
     public void updateBulls(int bulls){
-        numberOfBulls += bulls;
+        this.numberOfBulls = bulls;
     }
 
     public void updateCows(int cows){
-        numberOfCows += cows;
+        this.numberOfCows = cows;
     }
 
     public void incrementCodesAttempted() {
-        codesAttempted++;
+        this.codesAttempted++;
     }
 
     public void incrementCodesDeciphered(){
-        codesDeciphered++;
+        this.codesDeciphered++;
+    }
+
+    public String getUsername(){
+        return username;
     }
 
     public int getBulls(){
-        return numberOfBulls;
+        return this.numberOfBulls;
     }
 
     public int getCows(){
-        return numberOfCows;
+        return this.numberOfCows;
     }
 
     public int getCodesAttempted(){
-        return codesAttempted;
+        return this.codesAttempted;
     }
 
     public int getCodesDeciphered(){
-        return codesDeciphered;
+        return this.codesDeciphered;
     }
 }

@@ -1,9 +1,12 @@
+package AcceptanceTests;
+
 import org.example.*;
 import org.junit.jupiter.api.*;
 
-public class GameTest {
+public class AcceptanceTest1 {
     @Test
     public void test1(){
+
         Assertions.assertTrue(true);
     }
 }

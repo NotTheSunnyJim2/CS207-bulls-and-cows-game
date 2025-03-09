@@ -1,6 +1,5 @@
 package org.example;
 
-
 import java.util.HashMap;
 import java.util.Scanner;
 
@@ -26,8 +25,8 @@ public class Game {
         return null;
     }
 
-    public Player loadPlayer(String username){
-        return null;
+    public void loadPlayer(String username){
+        currentPlayer = players.findPlayer(username);
     }
 
     public void playGame(){
@@ -56,12 +55,7 @@ public class Game {
             System.out.println("Enter a guess or :s to show solution or :h for a hint or :q to quit: ");
             guess = scanner.nextLine();
 
-            if (secretCode.getCode().equals(guess)) {
-                System.out.println("Correct! The code was " + guess);
-                //add 1 to stats games won
-                currentPlayer.incrementCodesDeciphered();
-                break;
-            } else if (guess.equals(":s")) {
+            if (guess.equals(":s")) {
                 showSolution();
                 break;
                 // should end game as a loss
@@ -79,10 +73,41 @@ public class Game {
                 break;
             } else if (guess.isEmpty()) {
                 System.out.println("Enter a guess or :s to show solution or :h for a hint: ");
+
+            } else if (guess.length() != 4) {
+                System.out.println("Code is 4 chars long");
+            } else if (secretCode.getCode().equals(guess)) {
+                System.out.println("Correct! The code was " + guess);
+                //add 1 to stats games won
+                currentPlayer.incrementCodesDeciphered();
+                break;
             } else {
                 System.out.println("Wrong!");
+                int bulls = calcBulls(guess);
+                int cows = calcCows(guess);
+                System.out.println("Number of Bulls: " + bulls + " | Number of Cows" + cows);
+                currentPlayer.updateBulls(bulls);
+                currentPlayer.updateCows(cows);
             }
         }
+    }
+
+    private int calcBulls(String guess){
+        char[] guessArr = guess.toCharArray();
+        char[] codeArr = secretCode.getCode().toCharArray();
+        int bulls = 0;
+
+        for (int i = 0; i < 4; i++) {
+            if (guessArr[i] == codeArr[i]){
+                bulls++;
+            }
+        }
+        return bulls;
+    }
+
+    private int calcCows(String guess){
+
+        return 0;
     }
 
     public void saveGame(){
@@ -97,7 +122,6 @@ public class Game {
         //TODO
         return null;
     }
-    public static void main(String[] args){
-        System.out.println("This is the driver class");
-    }
+
+
 }
