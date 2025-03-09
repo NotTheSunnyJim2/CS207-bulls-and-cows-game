@@ -8,39 +8,35 @@ public class Player {
     private int codesAttempted;
     private int codesDeciphered;
 
-    public void updateBulls(){
-        //TODO
+    public void updateBulls(int bulls){
+        numberOfBulls += bulls;
     }
 
-    public void updateCows(){
-        //TODO
+    public void updateCows(int cows){
+        numberOfCows += cows;
     }
 
-    public void incrementCodesAttempted(int codesAttempted) {
-        //TODO
+    public void incrementCodesAttempted() {
+        codesAttempted++;
     }
 
-    public void incrementCodesDeciphered(int codesDeciphered){
-        // TODO
+    public void incrementCodesDeciphered(){
+        codesDeciphered++;
     }
 
-    public int getBulls(int numberOfBulls){
-        // TODO
+    public int getBulls(){
         return numberOfBulls;
     }
 
-    public int getCows(int numberOfCows){
-        //TODO
+    public int getCows(){
         return numberOfCows;
     }
 
-    public int getCodesAttempted(int codesAttempted){
-        //TODO
+    public int getCodesAttempted(){
         return codesAttempted;
     }
 
-    public int getCodesDeciphered(int codesDeciphered){
-        //TODO
+    public int getCodesDeciphered(){
         return codesDeciphered;
     }
 }
