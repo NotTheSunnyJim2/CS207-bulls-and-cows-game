@@ -80,6 +80,7 @@ public class Game {
                 System.out.println("Correct! The code was " + guess);
                 //add 1 to stats games won
                 currentPlayer.incrementCodesDeciphered();
+                currentPlayer.updateBulls(4); // idk if we need this
                 break;
             } else {
                 System.out.println("Wrong!");
@@ -106,8 +107,17 @@ public class Game {
     }
 
     private int calcCows(String guess){
-
-        return 0;
+        char[] guessArr = guess.toCharArray();
+        char[] codeArr = secretCode.getCode().toCharArray();
+        int cows = 0;
+        for (int i = 0; i < 4; i++) { // probably a better way of doing this
+            for (int j = 0; j < 4; j++) {
+               if (guessArr[i] == codeArr[j] && i != j){
+                   cows++;
+               }
+            }
+        }
+        return cows;
     }
 
     public void saveGame(){
