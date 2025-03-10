@@ -9,10 +9,10 @@ public class LettersCode extends SecretCode{
     private ArrayList<String> codes = new ArrayList<String>();
     private int ranNum = (int) (Math.random() * 15);
 
-    public LettersCode(){
+    public LettersCode(String filename){
         super();
         try {
-            File file = new File("words.txt");
+            File file = new File(filename);
             Scanner myReader = new Scanner(file);
             while (myReader.hasNextLine()) {
                 String data = myReader.nextLine();

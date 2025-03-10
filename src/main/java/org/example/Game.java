@@ -38,8 +38,9 @@ public class Game {
     }
 
     public SecretCode requestCode(){
+        currentPlayer.incrementCodesAttempted();
         if (codeType.equals("letter")){
-            return new LettersCode();
+            return new LettersCode("src/main/resources/words");
         }
         else {
             return new NumbersCode();
@@ -49,7 +50,6 @@ public class Game {
     public void enterGuess(){
         String guess = "";
         int numHints = 0;
-        currentPlayer.incrementCodesAttempted();
         Scanner scanner = new Scanner(System.in);
         while (true) {
             System.out.println("Enter a guess or :s to show solution or :h for a hint or :q to quit: ");
