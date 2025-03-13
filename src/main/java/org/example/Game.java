@@ -31,15 +31,12 @@ public class Game {
 
     public void playGame(){
         this.secretCode = requestCode();
-        int numBulls = 0;
-        int numCows = 0;
         enterGuess();
-
     }
 
     public SecretCode requestCode(){
         currentPlayer.incrementCodesAttempted();
-        if (codeType.equals("letter")){
+        if (codeType.equals("w")){
             return new LettersCode("src/main/resources/words");
         }
         else {
@@ -53,6 +50,7 @@ public class Game {
         Scanner scanner = new Scanner(System.in);
         while (true) {
             System.out.println("Enter a guess or :s to show solution or :h for a hint or :q to quit: ");
+            System.out.println(secretCode.getCode());
             guess = scanner.nextLine();
 
             if (guess.equals(":s")) {
@@ -72,7 +70,7 @@ public class Game {
             } else if (guess.equals(":q")) {
                 break;
             } else if (guess.isEmpty()) {
-                System.out.println("Enter a guess or :s to show solution or :h for a hint: ");
+                continue;
 
             } else if (guess.length() != 4) {
                 System.out.println("Code is 4 chars long");
@@ -86,7 +84,7 @@ public class Game {
                 System.out.println("Wrong!");
                 int bulls = calcBulls(guess);
                 int cows = calcCows(guess);
-                System.out.println("Number of Bulls: " + bulls + " | Number of Cows" + cows);
+                System.out.println("Number of Bulls: " + bulls + " | Number of Cows " + cows);
                 currentPlayer.updateBulls(bulls);
                 currentPlayer.updateCows(cows);
             }

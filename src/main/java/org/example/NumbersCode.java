@@ -15,17 +15,33 @@ public class NumbersCode extends SecretCode {
 
     private String generateUniqueFourDigitNumber() {
         Random random = new Random();
-        Set<Character> digits = new HashSet<>();
-        StringBuilder code = new StringBuilder();
+        Set<Integer> usedDigits = new HashSet<>();
+        int[] digits = new int[4];
 
-        while (code.length() < 4) {
-            char digit = (char) (random.nextInt(10) + '0'); // Generate a random digit (0-9)
-            if (digits.add(digit)) { // Add to the set if it's unique
-                code.append(digit);
-            }
+        // First digit cannot be 0 to ensure it's a 4-digit number
+        digits[0] = random.nextInt(9) + 1;
+        usedDigits.add(digits[0]);
+
+        // Generate remaining 3 digits
+        for (int i = 1; i < 4; i++) {
+            int digit;
+            do {
+                digit = random.nextInt(10);
+            } while (usedDigits.contains(digit));
+
+            digits[i] = digit;
+            usedDigits.add(digit);
         }
 
-        return code.toString();
-    }
+        // Convert array of digits to a string
+        StringBuilder result = new StringBuilder();
+        for (int digit : digits) {
+            result.append(digit);
+        }
 
+        return result.toString();
+    }
+    public String getCode() {
+        return decipheredCode;
+    }
 }

@@ -7,7 +7,7 @@ import java.util.Scanner;
 
 public class LettersCode extends SecretCode{
     private ArrayList<String> codes = new ArrayList<String>();
-    private int ranNum = (int) (Math.random() * 15);
+    private int ranNum;
 
     public LettersCode(String filename){
         super();
@@ -19,6 +19,7 @@ public class LettersCode extends SecretCode{
                 codes.add(data);
             }
             myReader.close();
+            ranNum = (int) (Math.random() * codes.size());
             decipheredCode = codes.get(ranNum);
         } catch (FileNotFoundException e) {
             System.out.println("An error occurred.");
