@@ -3,13 +3,19 @@ package org.example;
 import java.util.Scanner;
 
 public class Main {
-
     public static void main(String[] args){
         Scanner scanner = new Scanner(System.in);
-
+        Players players = new Players();
         System.out.println("Welcome to Bulls and Cows:");
-        System.out.println("To start playing login with username");
-       // String username = scanner.nextLine();
+        System.out.println("To start playing login with username. If username not in the database then new account will be made");
+        String username = scanner.nextLine();
+        Player player = players.findPlayer(username);
+
+        if (player == null){
+            player = new Player(username);
+            players.addPlayer(player);
+        }
+
         //TODO do create new player and existing player
         int exit = 1;
         while (exit == 1) {
@@ -32,9 +38,14 @@ public class Main {
                     break;
                 case "3":
                     //TODO view stats
+                    System.out.println(player.getUsername() + " Stats:");
+                    System.out.println("Codes Deciphered: " + player.getCodesDeciphered());
+                    System.out.println("Codes Attempted: " + player.getCodesAttempted());
+                    System.out.println("Number of Bulls: " + player.getBulls());
+                    System.out.println("Number of Cows: " + player.getCows());
                     break;
                 case "4":
-                    //TODO view stats
+                    //TODO Leaderboard
                     break;
                 case "5":
                     exit = 0;

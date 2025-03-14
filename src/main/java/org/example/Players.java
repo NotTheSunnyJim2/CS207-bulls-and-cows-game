@@ -29,16 +29,10 @@ public class Players {
     }
 
     public Player findPlayer(String username){
-        try {
-
-            for (Player p : allPlayers) {
-                if (p.getUsername().equals(username)) {
-                    return p;
-                }
-
+        for (Player p : allPlayers) {
+            if (p.getUsername().equals(username)) {
+                return p;
             }
-        } catch (Exception e) {
-            throw new NoSuchElementException(e);
         }
         return null;
     }
