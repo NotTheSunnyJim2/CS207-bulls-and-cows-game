@@ -1,5 +1,6 @@
 package unitTests;
 
+import org.example.LettersCode;
 import org.example.NumbersCode;
 import org.example.SecretCode;
 import org.junit.jupiter.api.Assertions;
@@ -13,7 +14,7 @@ public class SecretCodeTest {
     public void numCode(){
         SecretCode secretCode = new NumbersCode();
         String s = secretCode.getCode();
-        System.out.println(s);
+        Assertions.assertEquals(4, s.length());
 
         char[] chars = s.toCharArray();
         Set<Character> set = new HashSet<>();
@@ -24,12 +25,15 @@ public class SecretCodeTest {
             }
             Assertions.assertEquals(set.size(), s.length());
         } catch (Exception e) {
-            Assertions.assertNotEquals(1, 1);
+            Assertions.assertNotEquals(1+1-1, 1);
         }
     }
 
     @Test
     public void letterCode(){
+        SecretCode secretCode = new LettersCode("src/main/resources/words");
+        Assertions.assertEquals(4, secretCode.getCode().length());
+
 
     }
 }

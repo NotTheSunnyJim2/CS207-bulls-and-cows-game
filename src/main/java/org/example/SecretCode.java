@@ -6,4 +6,8 @@ public class SecretCode {
     public String getCode() {
         return decipheredCode;
     }
+
+    public void setCode(String decipheredCode){
+        this.decipheredCode = decipheredCode;
+    }
 }

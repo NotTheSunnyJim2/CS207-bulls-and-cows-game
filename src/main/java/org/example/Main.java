@@ -14,9 +14,13 @@ public class Main {
         if (player == null){
             player = new Player(username);
             players.addPlayer(player);
+            System.out.println("No existing player found");
+            System.out.println("Creating new player " + username);
+        }
+        else {
+            System.out.println("Welcome back " + player.getUsername());
         }
 
-        //TODO do create new player and existing player
         int exit = 1;
         while (exit == 1) {
             System.out.println("What do you want to do: Select number");
@@ -30,14 +34,16 @@ public class Main {
                         codeType = "w";
                     }
 
-                    Game game = new Game(new Player("Player0"), codeType);
+                    Game game = new Game(player, codeType, players);
                     game.playGame();
                     break;
                 case "2":
-                    // TODO load game
+                    System.out.println("Loading saved game...");
+                    String loadCodeType = "w"; // actually doesnt matter
+                    Game loadedGame = new Game(player, loadCodeType);
+                    loadedGame.loadGame();
                     break;
                 case "3":
-                    //TODO view stats
                     System.out.println(player.getUsername() + " Stats:");
                     System.out.println("Codes Deciphered: " + player.getCodesDeciphered());
                     System.out.println("Codes Attempted: " + player.getCodesAttempted());
