@@ -12,6 +12,7 @@ public class Game {
     private String codeType;
     private Players players;
     private SecretCode secretCode;
+    private boolean isGameLoaded = false;
 
     public Game(Player p, String codeType){
         currentPlayer = p;
@@ -85,10 +86,14 @@ public class Game {
         Scanner scanner = new Scanner(System.in);
         while (true) {
             System.out.println("Enter a guess or :a to show the answer or :h for a hint or :s to save or :q to quit: ");
+            System.out.println(secretCode.getCode());// for making testing easier
             guess = scanner.nextLine();
 
             if (guess.equals(":a")) {
                 showSolution();
+                if (isGameLoaded){
+                    removeSavedGame();
+                }
                 break;
                 // should end game as a loss
             } else if (guess.equals(":h")) {
@@ -98,6 +103,9 @@ public class Game {
                 }
                 else {
                     showSolution();
+                    if (isGameLoaded){
+                        removeSavedGame();
+                    }
                     break;
                 }
                 // check num of hints
@@ -115,6 +123,9 @@ public class Game {
                 //add 1 to stats games won
                 currentPlayer.incrementCodesDeciphered();
                 currentPlayer.updateBulls(4); // idk if we need this
+                if (isGameLoaded){
+                    removeSavedGame();
+                }
                 break;
             } else {
                 System.out.println("Wrong!");
@@ -214,7 +225,7 @@ public class Game {
                 System.out.println("No saved game found for " + currentPlayer.getUsername());
                 return;
             }
-
+            this.isGameLoaded = true;
             Scanner fileScanner = new Scanner(file);
             String line;
             String secretCodeValue = null;
@@ -268,6 +279,13 @@ public class Game {
         } catch (IOException e) {
             System.out.println("Error loading game: " + e.getMessage());
         }
+    }
+
+    public void removeSavedGame(){
+        String directory = "src/main/resources/savedGames/";
+        String filename = directory + currentPlayer.getUsername() + ".sav";
+        File targetFile = new File(filename);
+        targetFile.delete();
     }
 
     public void showSolution(){
