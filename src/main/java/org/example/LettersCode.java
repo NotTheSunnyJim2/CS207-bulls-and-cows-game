@@ -1,43 +1,32 @@
-
 package org.example;
+
 import java.io.File;
 import java.io.FileNotFoundException;
-import java.util.Scanner;
 import java.util.ArrayList;
+import java.util.Scanner;
 
-public class LettersCode extends SecretCode {
+public class LettersCode extends SecretCode{
+    private final ArrayList<String> codes = new ArrayList<String>();
+    private int ranNum;
 
-    public static ArrayList<String> code = new ArrayList<String>();
-    public static String savedCode;
-    public static int ranNum = (int) (Math.random() * 15);
-
-
-    public static void main(String[] args) {
+    public LettersCode(String filename){
+        super();
         try {
-            File myObj = new File("WordFile.txt");
-            Scanner myReader = new Scanner(myObj);
+            File file = new File(filename);
+            Scanner myReader = new Scanner(file);
             while (myReader.hasNextLine()) {
                 String data = myReader.nextLine();
-                code.add(data);
+                codes.add(data);
             }
             myReader.close();
-            LettersCodeArray();
+            ranNum = (int) (Math.random() * codes.size());
+            decipheredCode = codes.get(ranNum);
         } catch (FileNotFoundException e) {
             System.out.println("An error occurred.");
             e.printStackTrace();
         }
     }
 
-
-    public static void LettersCodeArray(){
-
-        savedCode = code.get(ranNum);
-        System.out.println(savedCode);
-    }
-
-    public LettersCode() {
-
-
-    }
-
 }
+
+
