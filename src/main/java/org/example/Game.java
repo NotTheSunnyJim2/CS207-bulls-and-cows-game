@@ -2,13 +2,11 @@ package org.example;
 
 import java.io.File;
 import java.io.IOException;
-import java.util.HashMap;
 import java.util.Scanner;
 
 public class Game {
 
-    private Player currentPlayer;
-    private HashMap<String, Player> playerGameMapping;
+    private final Player currentPlayer;
     private String codeType;
     private Players players;
     private SecretCode secretCode;
@@ -56,9 +54,6 @@ public class Game {
 
     }
 
-    public void loadPlayer(String username){
-        currentPlayer = players.findPlayer(username);
-    }
 
     public void playGame(){
         this.secretCode = requestCode();
@@ -81,12 +76,12 @@ public class Game {
     }
 
     public void enterGuess(){
-        String guess = "";
+        String guess;
         int numHints = 0;
         Scanner scanner = new Scanner(System.in);
         while (true) {
             System.out.println("Enter a guess or :a to show the answer or :h for a hint or :s to save or :q to quit: ");
-            System.out.println(secretCode.getCode());// for making testing easier
+           // System.out.println(secretCode.getCode());// for making testing easier
             guess = scanner.nextLine();
 
             if (guess.equals(":a")) {
@@ -122,7 +117,7 @@ public class Game {
                 System.out.println("Correct! The code was " + guess);
                 //add 1 to stats games won
                 currentPlayer.incrementCodesDeciphered();
-                currentPlayer.updateBulls(4); // idk if we need this
+                currentPlayer.updateBulls(4);
                 if (isGameLoaded){
                     removeSavedGame();
                 }
@@ -188,15 +183,11 @@ public class Game {
                 System.out.println("Do you want to overwrite it? y,n (default = n)");
                 String overwrite = scanner.nextLine();
 
-                switch (overwrite){
-                    case "y":
-                        break;
-                    default:
-                        return;
+                if (!overwrite.equals("y")) {
+                    return;
                 }
             }
 
-            // Use java.io.FileWriter to write game state
             java.io.FileWriter writer = new java.io.FileWriter(file);
 
             // Write game state information
@@ -238,7 +229,6 @@ public class Game {
 
                 switch (parts[0]) {
                     case "Player":
-                        // Player should already be set when this method is called
                         break;
                     case "CodeType":
                         this.codeType = parts[1];
@@ -266,11 +256,11 @@ public class Game {
             if (codeType.equals("w")) {
                 this.secretCode = new LettersCode("src/main/resources/words");
                 // Set the code to the saved value
-                ((LettersCode)secretCode).setCode(secretCodeValue);
+                secretCode.setCode(secretCodeValue);
             } else {
                 this.secretCode = new NumbersCode();
                 // Set the code to the saved value
-                ((NumbersCode)secretCode).setCode(secretCodeValue);
+                secretCode.setCode(secretCodeValue);
             }
 
             System.out.println("Game loaded successfully for " + currentPlayer.getUsername());

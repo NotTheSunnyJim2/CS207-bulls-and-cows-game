@@ -6,7 +6,7 @@ import java.util.Set;
 
 public class NumbersCode extends SecretCode {
 
-    private String decipheredCode;
+    private final String decipheredCode;
 
     public NumbersCode() {
         super();

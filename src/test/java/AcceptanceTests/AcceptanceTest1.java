@@ -10,7 +10,7 @@ public class AcceptanceTest1 {
     public void testRequestLettersSecretCode() {
         // Given there are words stored
         Player player = new Player("TestPlayer");
-        Game game = new Game(player, "letter");
+        Game game = new Game(player, "l");
 
         // When player requests a code
         SecretCode secretCode = game.requestCode();
@@ -26,7 +26,7 @@ public class AcceptanceTest1 {
     @Test
     public void testRequestNumbersSecretCode() {
         // Given the player has opened the program
-        Game game = new Game(new Player("TestPlayer"), "number");
+        Game game = new Game(new Player("TestPlayer"), "n");
 
         // When player requests a code
         SecretCode secretCode = game.requestCode();

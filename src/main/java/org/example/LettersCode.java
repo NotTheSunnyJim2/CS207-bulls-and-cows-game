@@ -6,7 +6,7 @@ import java.util.ArrayList;
 import java.util.Scanner;
 
 public class LettersCode extends SecretCode{
-    private ArrayList<String> codes = new ArrayList<String>();
+    private final ArrayList<String> codes = new ArrayList<String>();
     private int ranNum;
 
     public LettersCode(String filename){

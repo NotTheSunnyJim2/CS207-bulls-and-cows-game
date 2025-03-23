@@ -2,7 +2,7 @@ package org.example;
 
 public class Player {
 
-    private String username;
+    private final String username;
     private int numberOfBulls;
     private int numberOfCows;
     private int codesAttempted;
