@@ -133,7 +133,7 @@ public class Game {
         }
     }
 
-    private int calcBulls(String guess){
+    public int calcBulls(String guess){
         char[] guessArr = guess.toCharArray();
         char[] codeArr = secretCode.getCode().toCharArray();
         int bulls = 0;
@@ -146,7 +146,7 @@ public class Game {
         return bulls;
     }
 
-    private int calcCows(String guess){
+    public int calcCows(String guess){
         char[] guessArr = guess.toCharArray();
         char[] codeArr = secretCode.getCode().toCharArray();
         int cows = 0;
@@ -282,4 +282,10 @@ public class Game {
         System.out.println("The secret code was: " + secretCode.getCode());
     }
 
+    //TESTING METHODS
+
+    // Add this to your Game class
+    public void setSecretCodeForTesting(SecretCode code) {
+        this.secretCode = code;
+    }
 }
