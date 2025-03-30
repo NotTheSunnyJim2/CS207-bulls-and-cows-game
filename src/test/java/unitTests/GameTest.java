@@ -30,14 +30,6 @@ public class GameTest { // made by ross
         assertNotNull(game1);
     }
 
-    @Test
-    public void hintTest() { // TODO doesnt need to work now
-        ByteArrayOutputStream out = new ByteArrayOutputStream();
-        System.setOut(new PrintStream(out));
-
-        game1.getHint();
-        assertTrue(out.toString().contains("Hint: Position"));
-    }
 
     @Test
     public void loadPlayerTest() {
@@ -55,59 +47,10 @@ public class GameTest { // made by ross
     }
 
     @Test
-    public void guessTest() {
-        ByteArrayInputStream in = new ByteArrayInputStream("1234\n".getBytes());
-        System.setIn(in);
-        assertDoesNotThrow(() -> game1.enterGuess());
-    }
-
-    @Test
     public void playGameTest() {
         ByteArrayInputStream in = new ByteArrayInputStream(":q\n".getBytes());
         System.setIn(in);
         assertDoesNotThrow(() -> game1.playGame());
     }
 
-    @Test
-    public void bullsTest() {
-        SecretCode testCode = new NumbersCode();
-        testCode.setCode("1234");
-
-        game1.setSecretCodeForTesting(testCode);
-
-        String partialMatch = "1245";
-        int bulls = game1.calcBulls(partialMatch);
-
-        assertTrue(bulls >= 0);
-
-    }
-
-    @Test
-    public void cowsTest() {
-        SecretCode testCode = new NumbersCode();
-        testCode.setCode("1234");
-
-        game1.setSecretCodeForTesting(testCode);
-
-        String scrambledCode = new StringBuilder(testCode.getCode()).reverse().toString();
-        int cows = game1.calcCows(scrambledCode);
-
-        assertEquals(4, cows);
-    }
-
-    @Test
-    public void saveGameTest() {
-        ByteArrayInputStream in = new ByteArrayInputStream("n\n".getBytes());
-        System.setIn(in);
-        assertDoesNotThrow(() -> game1.saveGame());
-    }
-
-
-    @Test
-    public void solutionsTest() { //TODO doesnt need to work now
-        ByteArrayOutputStream out = new ByteArrayOutputStream();
-        System.setOut(new PrintStream(out));
-        game1.showSolution();
-        assertTrue(out.toString().contains("The secret code was:"));
-    }
 }

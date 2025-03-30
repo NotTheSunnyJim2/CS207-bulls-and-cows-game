@@ -14,3 +14,15 @@ helena,30,18,9,7
 dylan,50,30,15,12
 irving,12,8,4,2
 sam,0,0,0,0
+Alice,5,2,10,3
+Bob,6,3,12,5
+Charlie,4,1,8,7
+UpdaterUser,8,5,5,5
+TestUser,5,3,10,7
+Alice,5,2,10,3
+Bob,6,3,12,5
+UpdaterUser,2,1,5,3
+Alice,5,2,10,3
+Bob,6,3,12,5
+Charlie,4,1,8,7
+TestUser,5,3,10,7
