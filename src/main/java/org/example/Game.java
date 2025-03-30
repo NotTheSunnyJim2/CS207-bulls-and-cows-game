@@ -23,9 +23,6 @@ public class Game {
         this.players = players;
     }
 
-    public Game(Player p) {
-        currentPlayer = p;
-    }
 
     public void getHint() {
         String code = secretCode.getCode();

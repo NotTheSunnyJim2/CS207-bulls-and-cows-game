@@ -3,7 +3,6 @@ package org.example;
 import java.io.*;
 import java.util.ArrayList;
 import java.util.Comparator;
-import java.util.NoSuchElementException;
 import java.util.Scanner;
 
 public class Players {
@@ -92,23 +91,7 @@ public class Players {
         allPlayers.stream()
                 .sorted(Comparator.comparingInt(Player::getCodesDeciphered).reversed()) // sorting function by highest codes
                 .limit(10)
-                .forEach(player -> System.out.println(player.getUsername() + " - " + player.getCodesDeciphered() + " codes deciphered"));;
-    }
-
-    public void /* int */ getAllPlayersBulls(){
-        //TODO
-    }
-
-    public void /* int */ getAllPlayersCows(){
-        //TODO
-    }
-
-    public void /* int */ getAllPlayersCodesAttempted(){
-        //TODO
-    }
-
-    public void /* int */ getAllPlayersCOdesDeciphered(){
-        //TODO
+                .forEach(player -> System.out.println(player.getUsername() + " - " + player.getCodesDeciphered() + " codes deciphered"));
     }
 
 }
