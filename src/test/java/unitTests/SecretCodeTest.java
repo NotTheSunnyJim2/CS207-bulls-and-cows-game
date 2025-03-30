@@ -14,7 +14,7 @@ public class SecretCodeTest {
     public void numCode(){
         SecretCode secretCode = new NumbersCode();
         String s = secretCode.getCode();
-        Assertions.assertEquals(4, s.length());
+        Assertions.assertEquals(8, s.length());
 
         char[] chars = s.toCharArray();
         Set<Character> set = new HashSet<>();
@@ -32,7 +32,7 @@ public class SecretCodeTest {
     @Test
     public void letterCode(){
         SecretCode secretCode = new LettersCode("src/main/resources/words");
-        Assertions.assertEquals(4, secretCode.getCode().length());
+        Assertions.assertEquals(8, secretCode.getCode().length());
 
 
     }
