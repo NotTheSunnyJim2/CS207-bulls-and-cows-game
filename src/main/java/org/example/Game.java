@@ -7,6 +7,7 @@ import java.util.Scanner;
 public class Game {
 
     private final Player currentPlayer;
+    private StringBuilder currentHint;
     private String codeType;
     private Players players;
     private SecretCode secretCode;
@@ -26,7 +27,6 @@ public class Game {
 
     public void getHint() {
         String code = secretCode.getCode();
-        StringBuilder currentHint = new StringBuilder("********");
 
         // Check if player has already received hints
         int hintsReceived = 0;
@@ -53,6 +53,7 @@ public class Game {
 
 
     public void playGame(){
+        this.currentHint = new StringBuilder("********");
         this.secretCode = requestCode();
         enterGuess();
 
@@ -281,7 +282,6 @@ public class Game {
 
     //TESTING METHODS
 
-    // Add this to your Game class
     public void setSecretCodeForTesting(SecretCode code) {
         this.secretCode = code;
     }
