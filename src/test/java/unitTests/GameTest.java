@@ -51,7 +51,7 @@ public class GameTest { // made by ross
         SecretCode secretCode = game1.requestCode();
         assertNotNull(secretCode);
         assertNotNull(secretCode.getCode());
-        assertEquals(4, secretCode.getCode().length());
+        assertEquals(8, secretCode.getCode().length());
     }
 
     @Test

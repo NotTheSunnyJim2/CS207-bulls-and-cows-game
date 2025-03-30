@@ -94,4 +94,39 @@ public class Players {
                 .forEach(player -> System.out.println(player.getUsername() + " - " + player.getCodesDeciphered() + " codes deciphered"));
     }
 
+    public int getAllPlayersBulls(){
+        int allBulls = 0;
+        for(Player player: allPlayers) {
+            allBulls = allBulls + player.getBulls();
+        }
+        return allBulls;
+
+    }
+
+    public int getAllPlayersCows(){
+        int allCows = 0;
+        for(Player player: allPlayers) {
+            allCows = allCows + player.getCows();
+        }
+        return allCows;
+    }
+
+    public int getAllPlayersCodesAttempted(){
+
+        int allCodesA = 0;
+        for(Player player: allPlayers) {
+            allCodesA = allCodesA + player.getCodesAttempted();
+        }
+        return allCodesA;
+    }
+
+    public int getAllPlayersCodesDeciphered(){
+        int allCodesD = 0;
+        for(Player player: allPlayers) {
+            allCodesD = allCodesD + player.getCodesDeciphered();
+        }
+        return allCodesD;
+    }
+
+
 }
