@@ -16,14 +16,14 @@ public class NumbersCode extends SecretCode {
     private String generateUniqueFourDigitNumber() {
         Random random = new Random();
         Set<Integer> usedDigits = new HashSet<>();
-        int[] digits = new int[4];
+        int[] digits = new int[8];
 
-        // First digit cannot be 0 to ensure it's a 4-digit number
+        // First digit cannot be 0 to ensure it's an 8-digit number
         digits[0] = random.nextInt(9) + 1;
         usedDigits.add(digits[0]);
 
-        // Generate remaining 3 digits
-        for (int i = 1; i < 4; i++) {
+        // Generate remaining 7 digits
+        for (int i = 1; i < 8; i++) {
             int digit;
             do {
                 digit = random.nextInt(10);

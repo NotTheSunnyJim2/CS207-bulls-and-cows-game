@@ -12,24 +12,24 @@ public class Game {
     private SecretCode secretCode;
     private boolean isGameLoaded = false;
 
-    public Game(Player p, String codeType){
+    public Game(Player p, String codeType) {
         currentPlayer = p;
         this.codeType = codeType;
     }
 
-    public Game(Player p, String codeType, Players players){
+    public Game(Player p, String codeType, Players players) {
         currentPlayer = p;
         this.codeType = codeType;
         this.players = players;
     }
 
-    public Game(Player p){
+    public Game(Player p) {
         currentPlayer = p;
     }
 
-    public void getHint(){
+    public void getHint() {
         String code = secretCode.getCode();
-        StringBuilder currentHint = new StringBuilder("****");
+        StringBuilder currentHint = new StringBuilder("********");
 
         // Check if player has already received hints
         int hintsReceived = 0;
@@ -81,7 +81,7 @@ public class Game {
         Scanner scanner = new Scanner(System.in);
         while (true) {
             System.out.println("Enter a guess or :a to show the answer or :h for a hint or :s to save or :q to quit: ");
-           // System.out.println(secretCode.getCode());// for making testing easier
+            //System.out.println(secretCode.getCode());// for making testing easier
             guess = scanner.nextLine();
 
             if (guess.equals(":a")) {
@@ -111,13 +111,13 @@ public class Game {
                 break;
             } else if (guess.isEmpty()) {
                 continue;
-            } else if (guess.length() != 4) {
-                System.out.println("Code is 4 chars long");
+            } else if (guess.length() != 8) {
+                System.out.println("Code is 8 chars long");
             } else if (secretCode.getCode().equals(guess)) {
                 System.out.println("Correct! The code was " + guess);
                 //add 1 to stats games won
                 currentPlayer.incrementCodesDeciphered();
-                currentPlayer.updateBulls(4);
+                currentPlayer.updateBulls(8);
                 if (isGameLoaded){
                     removeSavedGame();
                 }
@@ -138,7 +138,7 @@ public class Game {
         char[] codeArr = secretCode.getCode().toCharArray();
         int bulls = 0;
 
-        for (int i = 0; i < 4; i++) {
+        for (int i = 0; i < 8; i++) {
             if (guessArr[i] == codeArr[i]){
                 bulls++;
             }
@@ -150,8 +150,8 @@ public class Game {
         char[] guessArr = guess.toCharArray();
         char[] codeArr = secretCode.getCode().toCharArray();
         int cows = 0;
-        for (int i = 0; i < 4; i++) { // probably a better way of doing this
-            for (int j = 0; j < 4; j++) {
+        for (int i = 0; i < 8; i++) { // probably a better way of doing this
+            for (int j = 0; j < 8; j++) {
                if (guessArr[i] == codeArr[j] && i != j){
                    cows++;
                }
