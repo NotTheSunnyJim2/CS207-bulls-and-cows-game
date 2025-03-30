@@ -2,6 +2,7 @@ package org.example;
 
 import java.io.*;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.NoSuchElementException;
 import java.util.Scanner;
 
@@ -83,6 +84,15 @@ public class Players {
             }
         }
         return null;
+    }
+
+    public void showLeaderboard(){
+
+        System.out.println("Top 10:");
+        allPlayers.stream()
+                .sorted(Comparator.comparingInt(Player::getCodesDeciphered).reversed()) // sorting function by highest codes
+                .limit(10)
+                .forEach(player -> System.out.println(player.getUsername() + " - " + player.getCodesDeciphered() + " codes deciphered"));;
     }
 
     public void /* int */ getAllPlayersBulls(){

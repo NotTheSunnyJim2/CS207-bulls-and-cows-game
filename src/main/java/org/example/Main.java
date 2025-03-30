@@ -51,7 +51,8 @@ public class Main {
                     System.out.println("Number of Cows: " + player.getCows());
                     break;
                 case "4":
-                    //TODO Leaderboard
+                    System.out.println("Top 10 Leaderboard:");
+                    players.showLeaderboard();
                     break;
                 case "5":
                     exit = 0;
