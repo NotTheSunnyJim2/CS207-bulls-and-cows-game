@@ -10,7 +10,7 @@ public class Players {
     private ArrayList<Player> allPlayers;
     private final String PLAYERS_FILE = "src/main/resources/players.dat";
 
-    Players(){
+    public Players(){
         allPlayers = new ArrayList<>();
         loadPlayers();
     }
